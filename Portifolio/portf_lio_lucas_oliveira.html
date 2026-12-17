@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lucas Oliveira - Desenvolvedor Full Stack & Fundador do Konbimo</title>
+  <meta name="description" content="Portfólio de Lucas de Oliveira da Silva — Desenvolvedor Full Stack e Fundador do Konbimo, startup selecionada no HUB Startup RJ (FAPERJ)." />
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['JetBrains Mono', 'ui-monospace', 'monospace'],
+          },
+          colors: {
+            obsidian: {
+              bg: '#09090b',
+              surface: '#121217',
+              elevated: '#18181f',
+              border: '#27272a',
+            },
+            accent: {
+              violet: '#7c3aed',
+              indigo: '#6366f1',
+            },
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* Base smooth transitions and custom scrollbar */
+    html {
+      font-family: 'Inter', system-ui, sans-serif;
+    }
+
+    body {
+      overflow-x: hidden;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    /* Subtle editorial background grid */
+    .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(161, 161, 170, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(161, 161, 170, 0.05) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .dark .bg-grid {
+      background-image:
+        linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+    }
+
+    /* Scroll reveal animations */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Anti-spoiler blur transition */
+    .spoiler-blur {
+      filter: blur(7px);
+      user-select: none;
+      transition: filter 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
+    }
+    .spoiler-blur.revealed {
+      filter: blur(0px);
+      user-select: text;
+    }
+
+    /* Subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(113, 113, 122, 0.35);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(124, 58, 237, 0.6);
+    }
+  </style>
+</head>
+<body class="bg-zinc-50 text-zinc-900 dark:bg-[#09090b] dark:text-[#f4f4f5] antialiased selection:bg-violet-600 selection:text-white">
+
+  <!-- Ambient Top Glow (Subtle Linear/Vercel style) -->
+  <div class="pointer-events-none fixed inset-x-0 top-0 -z-10 h-[520px] overflow-hidden">
+    <div class="absolute left-1/2 top-[-220px] h-[520px] w-[900px] -translate-x-1/2 rounded-full bg-violet-600/10 blur-[120px] dark:bg-violet-600/15"></div>
+    <div class="absolute left-[15%] top-[-140px] h-[360px] w-[500px] rounded-full bg-indigo-500/10 blur-[100px] dark:bg-indigo-500/10"></div>
+  </div>
+
+  <!-- 1. Fixed Glass Navbar -->
+  <header class="fixed inset-x-0 top-0 z-50 border-b border-zinc-200/80 bg-white/75 backdrop-blur-xl dark:border-[#27272a]/80 dark:bg-[#09090b]/80">
+    <div class="mx-auto flex h-16 max-w-6xl items-center justify-between px-4 sm:px-6 lg:px-8">
+      <!-- Logo -->
+      <a href="#inicio" class="group flex items-center gap-0.5 font-mono text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+        <span>lucas</span>
+        <span class="text-violet-600 dark:text-violet-400 transition-transform group-hover:scale-125">.</span>
+        <span>oliveira</span>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <nav class="hidden items-center gap-1 md:flex" aria-label="Navegação principal">
+        <a href="#inicio" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">Início</a>
+        <a href="#konbimo" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">Konbimo</a>
+        <a href="#projetos" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">Projetos</a>
+        <a href="#stack" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">Stack</a>
+        <a href="#trajetoria" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">Trajetória</a>
+        <a href="#contato" class="rounded-lg px-3 py-1.5 text-sm font-medium text-zinc-600 transition hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800/70 dark:hover:text-zinc-100">Contato</a>
+      </nav>
+
+      <!-- Right Controls -->
+      <div class="flex items-center gap-2">
+        <!-- Theme Toggle -->
+        <button id="theme-toggle" type="button" aria-label="Alternar tema claro ou escuro" class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition hover:border-zinc-300 hover:text-zinc-900 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100">
+          <!-- Sun Icon (shown in dark mode) -->
+          <svg id="icon-sun" class="hidden h-4 w-4 dark:block" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1.5M12 19.5V21M4.22 4.22l1.06 1.06M18.72 18.72l1.06 1.06M3 12h1.5M19.5 12H21M4.22 19.78l1.06-1.06M18.72 5.28l1.06-1.06M15.75 12a3.75 3.75 0 11-7.5 0 3.75 3.75 0 017.5 0z" />
+          </svg>
+          <!-- Moon Icon (shown in light mode) -->
+          <svg id="icon-moon" class="block h-4 w-4 dark:hidden" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21.752 15.002A9.718 9.718 0 0118 15.75c-5.385 0-9.75-4.365-9.75-9.75 0-1.33.266-2.597.748-3.752A9.753 9.753 0 003 11.25C3 16.635 7.365 21 12.75 21a9.753 9.753 0 009.002-5.998z" />
+          </svg>
+        </button>
+
+        <!-- Small CTA -->
+        <a href="#contato" class="hidden rounded-lg bg-violet-600 px-3.5 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-violet-500 sm:inline-flex">
+          Falar comigo
+        </a>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" aria-label="Abrir menu" aria-expanded="false" class="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-700 transition hover:bg-zinc-100 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300 dark:hover:bg-zinc-800 md:hidden">
+          <svg id="menu-open-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <svg id="menu-close-icon" class="hidden h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Navigation -->
+    <div id="mobile-menu" class="hidden border-t border-zinc-200 bg-white/95 px-4 pb-4 pt-2 backdrop-blur-xl dark:border-[#27272a] dark:bg-[#09090b]/95 md:hidden">
+      <nav class="flex flex-col gap-1">
+        <a href="#inicio" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Início</a>
+        <a href="#konbimo" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Konbimo</a>
+        <a href="#projetos" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Projetos</a>
+        <a href="#stack" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Stack</a>
+        <a href="#trajetoria" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Trajetória</a>
+        <a href="#contato" class="mobile-nav-link rounded-lg px-3 py-2.5 text-sm font-medium text-zinc-700 hover:bg-zinc-100 dark:text-zinc-300 dark:hover:bg-zinc-800/70">Contato</a>
+        <a href="#contato" class="mobile-nav-link mt-2 rounded-lg bg-violet-600 px-3 py-2.5 text-center text-sm font-semibold text-white">Falar comigo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="bg-grid pt-16">
+    <!-- 2. Hero Section (#inicio) -->
+    <section id="inicio" class="mx-auto max-w-6xl px-4 pb-20 pt-14 sm:px-6 sm:pb-24 sm:pt-20 lg:px-8">
+      <div class="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
+        <!-- Left Copy -->
+        <div class="reveal lg:col-span-7">
+          <!-- Status Pill -->
+          <div class="mb-6 inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 font-mono text-xs text-zinc-600 shadow-sm dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">
+            <span class="relative flex h-2 w-2">
+              <span class="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex h-2 w-2 rounded-full bg-emerald-500"></span>
+            </span>
+            <span>Aberto a oportunidades • Rio de Janeiro, RJ</span>
+          </div>
+
+          <!-- Name & Role -->
+          <h1 class="text-4xl font-extrabold tracking-tight text-zinc-900 sm:text-5xl lg:text-6xl dark:text-white">
+            Lucas Oliveira
+          </h1>
+          <p class="mt-3 text-lg font-medium text-violet-600 sm:text-xl dark:text-violet-400">
+            Desenvolvedor Full Stack &amp; Fundador do Konbimo
+          </p>
+
+          <!-- Bio -->
+          <p class="mt-5 max-w-2xl text-base leading-relaxed text-zinc-600 sm:text-lg dark:text-zinc-400">
+            Construo produtos digitais de ponta a ponta - de plataformas sociais voltadas à comunidade otaku até automações com Python, OCR e IA. Formado em Análise e Desenvolvimento de Sistemas e atualmente à frente do Konbimo, startup selecionada no programa HUB Startup RJ (FAPERJ).
+          </p>
+
+          <!-- Primary Actions -->
+          <div class="mt-8 flex flex-wrap items-center gap-3">
+            <a href="#konbimo" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-violet-600/20 transition hover:bg-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500 focus:ring-offset-2 dark:focus:ring-offset-[#09090b]">
+              <span>Ver Case: Konbimo</span>
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 14l-7 7m0 0l-7-7m7 7V3" />
+              </svg>
+            </a>
+            <a href="https://github.com/LzLuscas" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-zinc-400 hover:bg-zinc-50 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-100 dark:hover:border-zinc-600 dark:hover:bg-[#18181f]">
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 .5C5.648.5.5 5.648.5 12c0 5.088 3.292 9.405 7.868 10.928.575.106.786-.25.786-.556 0-.274-.01-1.18-.016-2.14-3.2.695-3.875-1.358-3.875-1.358-.523-1.328-1.277-1.681-1.277-1.681-1.044-.713.079-.699.079-.699 1.154.081 1.762 1.185 1.762 1.185 1.026 1.758 2.692 1.25 3.347.956.104-.743.402-1.25.731-1.538-2.555-.29-5.242-1.278-5.242-5.687 0-1.256.449-2.283 1.185-3.088-.119-.29-.513-1.46.112-3.044 0 0 .966-.309 3.165 1.18A11.02 11.02 0 0112 6.077c.977.004 1.961.132 2.88.387 2.198-1.49 3.163-1.18 3.163-1.18.627 1.584.233 2.754.114 3.044.738.805 1.183 1.832 1.183 3.088 0 4.42-2.692 5.394-5.255 5.678.413.356.781 1.057.781 2.131 0 1.539-.014 2.78-.014 3.158 0 .309.208.668.792.555C20.211 21.401 23.5 17.086 23.5 12 23.5 5.648 18.352.5 12 .5z" />
+              </svg>
+              <span>GitHub</span>
+            </a>
+            <a href="assets/Curriculo_Lucas_Oliveira.docx" download="Curriculo_Lucas_Oliveira.docx" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-5 py-3 text-sm font-semibold text-zinc-800 transition hover:border-violet-400 hover:bg-zinc-50 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-100 dark:hover:border-violet-500/60 dark:hover:bg-[#18181f]">
+              <svg class="h-4 w-4 text-violet-600 dark:text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+              </svg>
+              <span>Baixar Currículo</span>
+            </a>
+          </div>
+
+          <!-- Subtle Quick Links -->
+          <div class="mt-6 flex flex-wrap items-center gap-4 text-sm text-zinc-500 dark:text-zinc-400">
+            <a href="https://konbimo.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 transition hover:text-violet-600 dark:hover:text-violet-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M12 21a9 9 0 100-18 9 9 0 000 18zm0 0c2.485 0 4.5-4.03 4.5-9S14.485 3 12 3m0 18c-2.485 0-4.5-4.03-4.5-9S9.515 3 12 3m-8.25 9h16.5" />
+              </svg>
+              <span class="font-mono text-xs">konbimo.com</span>
+            </a>
+            <span class="text-zinc-300 dark:text-zinc-700">•</span>
+            <a href="mailto:lucas.oliveirasilvap@gmail.com" class="inline-flex items-center gap-1.5 transition hover:text-violet-600 dark:hover:text-violet-400">
+              <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M21.75 6.75v10.5a2.25 2.25 0 01-2.25 2.25h-15a2.25 2.25 0 01-2.25-2.25V6.75m19.5 0A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25m19.5 0v.243a2.25 2.25 0 01-1.07 1.916l-7.5 4.615a2.25 2.25 0 01-2.36 0L3.32 8.91a2.25 2.25 0 01-1.07-1.916V6.75" />
+              </svg>
+              <span class="font-mono text-xs">lucas.oliveirasilvap@gmail.com</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Right Profile / Terminal Card -->
+        <div class="reveal lg:col-span-5">
+          <div class="overflow-hidden rounded-2xl border border-zinc-200 bg-white shadow-xl shadow-zinc-200/40 dark:border-[#27272a] dark:bg-[#121217] dark:shadow-none">
+            <!-- Terminal Header -->
+            <div class="flex items-center justify-between border-b border-zinc-200 bg-zinc-50 px-4 py-3 dark:border-[#27272a] dark:bg-[#16161d]">
+              <div class="flex items-center gap-1.5">
+                <span class="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+                <span class="h-2.5 w-2.5 rounded-full bg-zinc-300 dark:bg-zinc-600"></span>
+              </div>
+              <span class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">profile.config.ts</span>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-6">
+              <!-- Avatar -->
+              <div class="flex flex-col items-center text-center sm:flex-row sm:text-left sm:gap-5">
+                <div class="h-24 w-24 shrink-0 overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-100 shadow-sm dark:border-[#27272a] dark:bg-[#18181f]">
+                  <img
+                    src="assets/lucas-perfil.jpg"
+                    alt="Foto de perfil de Lucas Oliveira"
+                    class="h-full w-full object-cover object-center"
+                  />
+                </div>
+                <div class="mt-4 sm:mt-0">
+                  <p class="font-mono text-xs text-violet-600 dark:text-violet-400"></p>
+                  <h2 class="mt-1 text-lg font-semibold text-zinc-900 dark:text-white">Lucas de Oliveira da Silva</h2>
+                  <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">ADS • UNISUAM &bull; Rio de Janeiro</p>
+                </div>
+              </div>
+
+              <!-- 3 Factual Metrics -->
+              <div class="mt-6 grid grid-cols-3 gap-2.5 border-t border-zinc-200 pt-5 dark:border-[#27272a]">
+                <div class="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-[#27272a] dark:bg-[#09090b]/60">
+                  <p class="font-mono text-sm font-bold text-zinc-900 dark:text-white">Fase 3</p>
+                  <p class="mt-1 text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">HUB Startup RJ (FAPERJ)</p>
+                </div>
+                <div class="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-[#27272a] dark:bg-[#09090b]/60">
+                  <p class="font-mono text-sm font-bold text-zinc-900 dark:text-white">600+ págs.</p>
+                  <p class="mt-1 text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">Pipeline LGPD (OCR + LLM)</p>
+                </div>
+                <div class="rounded-xl border border-zinc-200/80 bg-zinc-50 p-3 dark:border-[#27272a] dark:bg-[#09090b]/60">
+                  <p class="font-mono text-sm font-bold text-zinc-900 dark:text-white">4 anos</p>
+                  <p class="mt-1 text-[11px] leading-tight text-zinc-500 dark:text-zinc-400">Experiência na FAB</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Featured Case Study — Konbimo (#konbimo) -->
+    <section id="konbimo" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 sm:py-24 lg:px-8">
+      <div class="reveal overflow-hidden rounded-3xl border border-violet-500/25 bg-white shadow-xl shadow-violet-950/5 dark:border-violet-500/30 dark:bg-[#121217] dark:shadow-none">
+        <!-- Konbimo Header -->
+        <div class="border-b border-zinc-200 bg-gradient-to-br from-violet-50 via-white to-indigo-50/60 p-6 sm:p-10 dark:border-[#27272a] dark:from-violet-950/35 dark:via-[#121217] dark:to-indigo-950/25">
+          <div class="flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
+            <div>
+              <span class="inline-flex items-center gap-2 rounded-full border border-violet-300 bg-violet-100/80 px-3 py-1 font-mono text-xs font-medium text-violet-700 dark:border-violet-500/40 dark:bg-violet-500/15 dark:text-violet-300">
+                <span class="h-1.5 w-1.5 rounded-full bg-violet-500"></span>
+                Case Principal • Startup em Produção
+              </span>
+              <h2 class="mt-4 text-3xl font-extrabold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
+                Konbimo
+              </h2>
+              <p class="mt-2 max-w-2xl text-base text-zinc-600 sm:text-lg dark:text-zinc-300">
+                Plataforma social e de rastreamento para fãs de anime, mangá e manhwa no Brasil.
+              </p>
+              <div class="mt-4 flex flex-wrap items-center gap-3 font-mono text-xs text-zinc-500 dark:text-zinc-400">
+                <a
+                  href="https://www.instagram.com/konbimo/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white/80 px-2.5 py-1 transition duration-200 hover:-translate-y-0.5 hover:border-violet-400/70 hover:text-zinc-900 dark:border-[#27272a] dark:bg-[#09090b]/60 dark:hover:border-violet-500/60 dark:hover:text-white"
+                >
+                  <svg class="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-violet-600 dark:text-zinc-500 dark:group-hover:text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <rect x="3" y="3" width="18" height="18" rx="5" />
+                    <circle cx="12" cy="12" r="4" />
+                    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                  </svg>
+                  <span>Instagram: @konbimo</span>
+                  <svg class="h-3 w-3 opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-500 group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
+                <a
+                  href="https://www.tiktok.com/@konbimo.oficial"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="group inline-flex items-center gap-1.5 rounded-md border border-zinc-200 bg-white/80 px-2.5 py-1 transition duration-200 hover:-translate-y-0.5 hover:border-violet-400/70 hover:text-zinc-900 dark:border-[#27272a] dark:bg-[#09090b]/60 dark:hover:border-violet-500/60 dark:hover:text-white"
+                >
+                  <svg class="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-violet-600 dark:text-zinc-500 dark:group-hover:text-violet-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                    <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298 0 .594.046.88.136V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z" />
+                  </svg>
+                  <span>TikTok: @konbimo.oficial</span>
+                  <svg class="h-3 w-3 opacity-40 transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-violet-500 group-hover:opacity-100" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M9 7h8v8" />
+                  </svg>
+                </a>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+              <a href="https://konbimo.com" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 rounded-xl bg-violet-600 px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-violet-500">
+                <span>Acessar konbimo.com</span>
+                <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25" />
+                </svg>
+              </a>
+              <button id="open-case-modal" type="button" class="inline-flex items-center gap-2 rounded-xl border border-zinc-300 bg-white px-4 py-2.5 text-sm font-semibold text-zinc-800 transition hover:bg-zinc-50 dark:border-[#27272a] dark:bg-[#18181f] dark:text-zinc-200 dark:hover:border-zinc-600">
+                <span>Ver resumo técnico do case</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Konbimo Body -->
+        <div class="space-y-10 p-6 sm:p-10">
+          <!-- Visão Geral Grid -->
+          <div class="grid gap-4 md:grid-cols-3">
+            <div class="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-[#27272a] dark:bg-[#09090b]/50">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-rose-600 dark:text-rose-400">O Problema</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Discussões de anime e mangá espalhadas em redes genéricas geram ruído, falta de contexto e spoilers frequentes.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-[#27272a] dark:bg-[#09090b]/50">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">A Solução</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Rede social e tracker especializado com discussões separadas por episódio/capítulo, proteção nativa contra spoilers (efeito blur), feeds cronológicos e em alta (trending), avaliações/sistema de karma, taxonomia dinâmica (Anime/Mangá/Manhwa) e autenticação via Google e Discord.
+              </p>
+            </div>
+            <div class="rounded-2xl border border-zinc-200 bg-zinc-50/70 p-5 dark:border-[#27272a] dark:bg-[#09090b]/50">
+              <p class="font-mono text-xs font-semibold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Meu Papel</p>
+              <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                Fundador, Coordenador de Projeto e Desenvolvedor Full Stack — atuando da definição de produto e arquitetura à liderança de equipe multidisciplinar e validação de mercado.
+              </p>
+            </div>
+          </div>
+
+          <!-- Interactive Demo: Anti-Spoiler -->
+          <div class="grid items-stretch gap-6 lg:grid-cols-12">
+            <div class="lg:col-span-7">
+              <div class="flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-[#0d0d12] p-5 text-zinc-100 sm:p-6 dark:border-[#27272a]">
+                <div>
+                  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-4">
+                    <div class="flex items-center gap-3">
+                      <div class="h-9 w-9 shrink-0 overflow-hidden rounded-lg border border-violet-500/30 bg-zinc-900">
+                        <img
+                          src="assets/jujutsu-kaisen.jpg"
+                          alt="Capa de Jujutsu Kaisen"
+                          class="h-full w-full object-cover object-center"
+                        />
+                      </div>
+                      <div>
+                        <p class="text-sm font-semibold text-white">Jujutsu Kaisen • Episódio 12</p>
+                        <p class="font-mono text-[11px] text-zinc-400">Discussão Capitulada • Proteção Nativa</p>
+                      </div>
+                    </div>
+                    <span class="rounded-full border border-cyan-500/30 bg-cyan-500/10 px-2.5 py-0.5 font-mono text-[10px] font-medium text-cyan-300">
+                      Demo Interativa
+                    </span>
+                  </div>
+
+                  <!-- Konbimo Post Simulation (Anti-Spoiler) -->
+                  <article class="mt-4 rounded-xl border border-zinc-800/90 bg-[#141418] p-4">
+                    <div class="flex items-center justify-between gap-2">
+                      <div class="flex items-center gap-2">
+                        <img
+                          src="assets/lucrecio-avatar.png"
+                          alt="Avatar de @lucrecio no Konbimo"
+                          class="h-6 w-6 rounded-full object-cover"
+                        />
+                        <span class="font-mono text-[11px] uppercase tracking-wide text-zinc-400">
+                          @lucrecio &bull; agora
+                        </span>
+                      </div>
+                      <span id="spoiler-status" class="rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300">
+                        Oculto
+                      </span>
+                    </div>
+
+                    <h4 class="mt-2.5 text-sm font-semibold text-white sm:text-[15px]">
+                      Essa expansão de domínio tripla foi INSANA
+                    </h4>
+
+                    <div class="mt-1.5 space-y-3">
+                      <p class="spoiler-blur spoiler-target text-xs leading-relaxed text-zinc-300 sm:text-[13px]">
+                        Ver Yuta Okkotsu, Ryu Ishigori e Takako Uro ativando suas expansões ao mesmo tempo no meio da batalha quebrou qualquer expectativa para o episódio.
+                      </p>
+
+                      <div class="relative aspect-[16/9] overflow-hidden rounded-lg border border-zinc-800 bg-zinc-950">
+                        <img
+                          src="assets/jujutsu-post-demo.jpg"
+                          alt="Cena de Jujutsu Kaisen com Yuta Okkotsu, Ryu Ishigori e Takako Uro"
+                          class="spoiler-blur spoiler-target h-full w-full object-cover object-center"
+                        />
+                        <div class="pointer-events-none absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent p-2.5">
+                          <span class="inline-block rounded bg-black/70 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-zinc-200 backdrop-blur-sm">
+                            Jujutsu Kaisen &bull; Temporada 3 &bull; Ep 12
+                          </span>
+                        </div>
+
+                        <div
+                          id="spoiler-overlay"
+                          class="absolute inset-0 flex flex-col items-center justify-center bg-black/45 p-4 text-center transition-opacity duration-300"
+                        >
+                          <p class="text-xs font-medium text-zinc-100 sm:text-[13px]">
+                            Contém spoiler do Ep 12. Seu progresso: Ep 0
+                          </p>
+                          <button
+                            id="overlay-reveal-btn"
+                            type="button"
+                            class="mt-2.5 rounded-lg border border-white/15 bg-zinc-900/90 px-3.5 py-1.5 text-xs font-semibold text-white shadow-lg transition hover:border-violet-400/60 hover:bg-zinc-800"
+                          >
+                            Revelar Spoiler mesmo assim
+                          </button>
+                        </div>
+                      </div>
+                    </div>
+
+                    <div class="mt-3 flex items-center justify-between border-t border-zinc-800/80 pt-2.5 text-xs text-zinc-400">
+                      <div class="flex items-center gap-4">
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px]">
+                          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M21 8.25c0-2.485-2.099-4.5-4.688-4.5-1.935 0-3.597 1.126-4.312 2.733-.715-1.607-2.377-2.733-4.313-2.733C5.1 3.75 3 5.765 3 8.25c0 7.22 9 12 9 12s9-4.78 9-12z" />
+                          </svg>
+                          24
+                        </span>
+                        <span class="inline-flex items-center gap-1.5 font-mono text-[11px]">
+                          <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 20.25c4.97 0 9-3.694 9-8.25s-4.03-8.25-9-8.25S3 7.444 3 12c0 2.104.859 4.023 2.273 5.48.432.447.74 1.04.586 1.641a4.483 4.483 0 01-.923 1.785A5.969 5.969 0 006 21c1.282 0 2.47-.402 3.445-1.087.81.22 1.668.337 2.555.337z" />
+                          </svg>
+                          8
+                        </span>
+                      </div>
+                      <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7.217 10.907a2.25 2.25 0 100 2.186m0-2.186c.18.324.283.696.283 1.093s-.103.77-.283 1.093m0-2.186l9.566-5.314m-9.566 7.5l9.566 5.314m0 0a2.25 2.25 0 103.935 2.186 2.25 2.25 0 00-3.935-2.186zm0-12.814a2.25 2.25 0 103.933-2.185 2.25 2.25 0 00-3.933 2.185z" />
+                      </svg>
+                    </div>
+                  </article>
+                </div>
+
+                <div class="mt-5 flex flex-wrap items-center justify-between gap-3">
+                  <button id="toggle-spoiler-btn" type="button" class="inline-flex items-center gap-2 rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500">
+                    <svg id="spoiler-eye-icon" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z" />
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+                    </svg>
+                    <span id="spoiler-btn-label">Revelar Spoiler</span>
+                  </button>
+                  <span class="font-mono text-[11px] text-zinc-500">Experimente clicar para testar a UX</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Arquitetura & Evolução Técnica -->
+            <div class="lg:col-span-5">
+              <div class="flex h-full flex-col justify-between rounded-2xl border border-zinc-200 bg-zinc-50/70 p-6 dark:border-[#27272a] dark:bg-[#09090b]/50">
+                <div>
+                  <p class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Arquitetura &amp; Evolução</p>
+                  <p class="mt-3 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                    Frontend em <strong class="font-semibold text-zinc-900 dark:text-white">React 19 + TypeScript + Vite</strong> (React Router 7, TanStack Query v5, React Hook Form + Zod, CSS Modules e testes com Vitest) conectado a API em <strong class="font-semibold text-zinc-900 dark:text-white">Python 3.12 + FastAPI</strong> (SQLModel, Alembic e Docker).
+                  </p>
+                  <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+                    MVP inicial em <strong class="font-semibold text-zinc-900 dark:text-white">Railway + Supabase</strong> (set/2026) com autenticação integrada (Google/Discord) e migração em andamento para <strong class="font-semibold text-zinc-900 dark:text-white">AWS</strong> (S3, Lambda, SQS, Rekognition).
+                  </p>
+                </div>
+
+                <div class="mt-5 flex flex-wrap gap-1.5">
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">React 19</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">TypeScript</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">Vite</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">TanStack Query</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">FastAPI</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">Python 3.12</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">SQLModel</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">Alembic</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">Docker</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">Supabase</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">Railway</span>
+                  <span class="rounded-md border border-zinc-200 bg-white px-2.5 py-1 font-mono text-xs text-zinc-700 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300">AWS (S3, Lambda, SQS, Rekognition)</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Marcos & Validação -->
+          <div>
+            <h3 class="mb-4 font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              Marcos &amp; Validação
+            </h3>
+            <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              <div class="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-[#27272a] dark:bg-[#09090b]/40">
+                <p class="font-mono text-xs text-emerald-600 dark:text-emerald-400">Aceleração</p>
+                <p class="mt-1.5 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  HUB Startup RJ (FAPERJ) — Fases 1 e 2 (BookNook) e Fase 3 (Konbimo)
+                </p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-[#27272a] dark:bg-[#09090b]/40">
+                <p class="font-mono text-xs text-violet-600 dark:text-violet-400">Propriedade Intelectual</p>
+                <p class="mt-1.5 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Registro de marca iniciado no INPI
+                </p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-[#27272a] dark:bg-[#09090b]/40">
+                <p class="font-mono text-xs text-cyan-600 dark:text-cyan-400">Eventos</p>
+                <p class="mt-1.5 text-sm font-medium text-zinc-900 dark:text-zinc-100">
+                  Rio Innovation Week (2025 e 2026) e HUB RJ Inova 2026
+                </p>
+              </div>
+              <div class="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 dark:border-[#27272a] dark:bg-[#09090b]/40">
+                <p class="font-mono text-xs text-indigo-600 dark:text-indigo-400">Tração orgânica</p>
+                <p class="mt-1.5 text-xs leading-relaxed text-zinc-600 dark:text-zinc-300">
+                  <strong class="text-zinc-900 dark:text-white">130,1 mil views</strong>, 20 mil curtidas e 2 mil compartilhamentos no TikTok (<span class="font-mono">@konbimo.oficial</span>, 90,5% via Para você); <strong class="text-zinc-900 dark:text-white">1.115 views</strong> no Instagram (<span class="font-mono">@konbimo</span>, 92,3% não seguidores).
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Galeria de Telas -->
+          <div>
+            <div class="mb-4 flex items-center justify-between gap-2">
+              <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                Galeria de Telas
+              </h3>
+              <span class="font-mono text-[11px] text-zinc-400 dark:text-zinc-500">Clique para ampliar</span>
+            </div>
+            <div class="grid gap-4 md:grid-cols-3">
+              <figure class="group overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/70 transition hover:border-violet-400/70 dark:border-[#27272a] dark:bg-[#09090b]/60 dark:hover:border-violet-500/50">
+                <button
+                  type="button"
+                  data-gallery-index="0"
+                  aria-label="Ampliar imagem: Feed Principal e Discussões por Episódio"
+                  class="gallery-trigger relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-[#0d0d10] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500"
+                >
+                  <img
+                    src="assets/konbimo-feed.jpg"
+                    alt="Tela do Konbimo mostrando o feed principal com discussão de episódio de Frieren e proteção anti-spoiler abaixo"
+                    class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/70 px-2 py-1 font-mono text-[10px] text-zinc-200 opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
+                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m3-3h-6" />
+                    </svg>
+                    Ampliar
+                  </span>
+                </button>
+                <figcaption class="border-t border-zinc-200 px-4 py-2.5 font-mono text-xs text-zinc-600 dark:border-[#27272a] dark:text-zinc-400">
+                  Feed Principal &amp; Discussões por Episódio
+                </figcaption>
+              </figure>
+              <figure class="group overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/70 transition hover:border-violet-400/70 dark:border-[#27272a] dark:bg-[#09090b]/60 dark:hover:border-violet-500/50">
+                <button
+                  type="button"
+                  data-gallery-index="1"
+                  aria-label="Ampliar imagem: Catálogo de Obras e Filtros"
+                  class="gallery-trigger relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-[#0d0d10] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500"
+                >
+                  <img
+                    src="assets/konbimo-catalogo.jpg"
+                    alt="Tela do Konbimo mostrando o catálogo de obras com barra de busca e filtros por Todos, Anime e Manga"
+                    class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/70 px-2 py-1 font-mono text-[10px] text-zinc-200 opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
+                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m3-3h-6" />
+                    </svg>
+                    Ampliar
+                  </span>
+                </button>
+                <figcaption class="border-t border-zinc-200 px-4 py-2.5 font-mono text-xs text-zinc-600 dark:border-[#27272a] dark:text-zinc-400">
+                  Catálogo de Obras &amp; Filtros (Anime/Mangá)
+                </figcaption>
+              </figure>
+              <figure class="group overflow-hidden rounded-2xl border border-zinc-200 bg-zinc-50/70 transition hover:border-violet-400/70 dark:border-[#27272a] dark:bg-[#09090b]/60 dark:hover:border-violet-500/50">
+                <button
+                  type="button"
+                  data-gallery-index="2"
+                  aria-label="Ampliar imagem: Recomendações e Sistema Anti-Spoiler em Ação"
+                  class="gallery-trigger relative block aspect-[4/3] w-full cursor-zoom-in overflow-hidden bg-[#0d0d10] focus:outline-none focus:ring-2 focus:ring-inset focus:ring-violet-500"
+                >
+                  <img
+                    src="assets/konbimo-antispoiler.jpg"
+                    alt="Tela do Konbimo mostrando recomendações personalizadas e sistema anti-spoiler com aviso de progresso e botão para revelar"
+                    class="h-full w-full object-contain transition duration-300 group-hover:scale-[1.02]"
+                    loading="lazy"
+                  />
+                  <span class="pointer-events-none absolute bottom-2.5 right-2.5 inline-flex items-center gap-1 rounded-lg border border-white/15 bg-black/70 px-2 py-1 font-mono text-[10px] text-zinc-200 opacity-0 backdrop-blur-sm transition group-hover:opacity-100">
+                    <svg class="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35zM10.5 7.5v6m3-3h-6" />
+                    </svg>
+                    Ampliar
+                  </span>
+                </button>
+                <figcaption class="border-t border-zinc-200 px-4 py-2.5 font-mono text-xs text-zinc-600 dark:border-[#27272a] dark:text-zinc-400">
+                  Recomendações &amp; Sistema Anti-Spoiler em Ação
+                </figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Other Projects (#projetos) -->
+    <section id="projetos" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal mb-10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Outros Projetos</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+          Automação, Produto e Código
+        </h2>
+      </div>
+
+      <div class="grid gap-6 md:grid-cols-3">
+        <!-- Project 1: Alerj LGPD -->
+        <article class="reveal flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-violet-400/60 dark:border-[#27272a] dark:bg-[#121217] dark:hover:border-violet-500/40">
+          <div>
+            <span class="inline-flex items-center rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-emerald-700 dark:text-emerald-300">
+              Caso Real • Setor Público
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-zinc-900 dark:text-white">
+              Automação LGPD com OCR + LLM (Alerj)
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Script em Python combinando OCR e modelo de linguagem generativa (LLM) para identificar e anonimizar/tarjar dados pessoais em documento com mais de 600 páginas, apoiando conformidade com a LGPD no setor de arquivo da Alerj.
+            </p>
+          </div>
+          <div class="mt-6 space-y-3">
+            <p class="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">Case privado — arquitetura demonstrável</p>
+            <div class="flex flex-wrap gap-1.5">
+              <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">Python</span>
+              <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">OCR</span>
+              <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">LLM</span>
+              <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">LGPD</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project 2: BookNook -->
+        <article class="reveal flex flex-col justify-between rounded-2xl border border-zinc-200 bg-white p-6 transition hover:border-violet-400/60 dark:border-[#27272a] dark:bg-[#121217] dark:hover:border-violet-500/40">
+          <div>
+            <span class="inline-flex items-center rounded-full border border-indigo-500/30 bg-indigo-500/10 px-2.5 py-0.5 font-mono text-[11px] font-medium text-indigo-700 dark:text-indigo-300">
+              Projeto Anterior • Pivot
+            </span>
+            <h3 class="mt-4 text-lg font-semibold text-zinc-900 dark:text-white">
+              BookNook (Estante Virtual Compartilhada)
+            </h3>
+            <p class="mt-2.5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+              Plataforma de estante virtual compartilhada onde leitores compartilham livros digitais entre si (sem serviço de entrega física). Avançou pelas Fases 1 e 2 do programa HUB Startup RJ (FAPERJ) antes de evoluir e pivotar para o Konbimo.
+            </p>
+          </div>
+          <div class="mt-6 flex flex-wrap gap-1.5">
+            <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">Produto</span>
+            <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">FAPERJ</span>
+            <span class="rounded-md border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[11px] text-zinc-700 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300">Web</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 5. Tech Stack (#stack) -->
+    <section id="stack" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal mb-8 flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+        <div>
+          <p class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Stack Técnica</p>
+          <h2 class="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+            Tecnologias &amp; Ferramentas
+          </h2>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div id="stack-filters" class="flex flex-wrap gap-2">
+          <button data-filter="all" class="stack-filter-btn rounded-full bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white transition">Todas</button>
+          <button data-filter="backend" class="stack-filter-btn rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300 dark:hover:border-zinc-600">Backend &amp; APIs</button>
+          <button data-filter="frontend" class="stack-filter-btn rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300 dark:hover:border-zinc-600">Frontend</button>
+          <button data-filter="cloud" class="stack-filter-btn rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300 dark:hover:border-zinc-600">Cloud &amp; Dados</button>
+          <button data-filter="ia" class="stack-filter-btn rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300 dark:hover:border-zinc-600">IA &amp; Automação</button>
+        </div>
+      </div>
+
+      <div id="stack-grid" class="reveal grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
+        <!-- Populated dynamically via JS for clean filtering -->
+      </div>
+    </section>
+
+    <!-- 6. Career Timeline & Education (#trajetoria) -->
+    <section id="trajetoria" class="mx-auto max-w-6xl px-4 py-16 sm:px-6 lg:px-8">
+      <div class="reveal mb-10">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Trajetória</p>
+        <h2 class="mt-2 text-2xl font-bold tracking-tight text-zinc-900 sm:text-3xl dark:text-white">
+          Experiência &amp; Formação
+        </h2>
+      </div>
+
+      <div class="grid gap-10 lg:grid-cols-12">
+        <!-- Left: Vertical Timeline -->
+        <div class="reveal lg:col-span-7">
+          <div class="relative space-y-8 border-l border-zinc-200 pl-6 dark:border-[#27272a]">
+            <!-- Item 1 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-violet-600 dark:border-[#09090b]"></span>
+              <span class="font-mono text-xs text-violet-600 dark:text-violet-400">2025 – Atual</span>
+              <h3 class="mt-1 text-base font-semibold text-zinc-900 dark:text-white">
+                Fundador, Coordenador &amp; Dev Full Stack
+              </h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Konbimo (ex-BookNook)</p>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Liderança técnica e de produto no desenvolvimento e escala de startup selecionada no HUB Startup RJ (FAPERJ).
+              </p>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-zinc-400 dark:border-[#09090b] dark:bg-zinc-600"></span>
+              <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">1 ano e 11 meses (2024 - 2026)</span>
+              <h3 class="mt-1 text-base font-semibold text-zinc-900 dark:text-white">
+                Setor de Arquivo &amp; Automação
+              </h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Alerj (Assembleia Legislativa do RJ)</p>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Gestão de processos administrativos físicos e digitais, projetos de lei, indexação em banco de dados, onboarding de equipe e desenvolvimento da automação LGPD com OCR + LLM.
+              </p>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="relative">
+              <span class="absolute -left-[31px] top-1.5 h-3 w-3 rounded-full border-2 border-white bg-zinc-400 dark:border-[#09090b] dark:bg-zinc-600"></span>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-zinc-500 dark:text-zinc-400">4 anos (2017 – 2021)</span>
+              </div>
+              <h3 class="mt-1 text-base font-semibold text-zinc-900 dark:text-white">
+                Militar / Suporte Técnico (Help Desk)
+              </h3>
+              <p class="text-sm font-medium text-zinc-500 dark:text-zinc-400">Força Aérea Brasileira (FAB)</p>
+              <p class="mt-2 text-sm leading-relaxed text-zinc-600 dark:text-zinc-400">
+                Quatro anos de serviço militar com atuação em suporte técnico, rotina estruturada, disciplina operacional e resolução de problemas.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right: Education & Certifications -->
+        <div class="reveal lg:col-span-5">
+          <div class="rounded-2xl border border-zinc-200 bg-white p-6 dark:border-[#27272a] dark:bg-[#121217]">
+            <h3 class="font-mono text-xs font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+              Formação &amp; Certificações
+            </h3>
+            <ul class="mt-5 space-y-5">
+              <li class="border-b border-zinc-200 pb-4 dark:border-[#27272a]">
+                <p class="text-sm font-semibold text-zinc-900 dark:text-white">Análise e Desenvolvimento de Sistemas</p>
+                <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">UNISUAM</p>
+                <p class="mt-1 font-mono text-[11px] text-emerald-600 dark:text-emerald-400">Concluído em Dez/2025 • Colação em Fev/2026</p>
+              </li>
+              <li class="border-b border-zinc-200 pb-4 dark:border-[#27272a]">
+                <p class="text-sm font-semibold text-zinc-900 dark:text-white">Full-Stack JavaScript</p>
+                <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">Senac Rio • <span class="font-mono text-xs">Mar/2023</span></p>
+              </li>
+              <li class="border-b border-zinc-200 pb-4 dark:border-[#27272a]">
+                <p class="text-sm font-semibold text-zinc-900 dark:text-white">AWS Cloud Practitioner Essentials</p>
+                <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">AWS • <span class="font-mono text-xs">Dez/2025</span></p>
+              </li>
+              <li>
+                <p class="text-sm font-semibold text-zinc-900 dark:text-white">AWS Academy Cloud Foundations</p>
+                <p class="mt-0.5 text-sm text-zinc-500 dark:text-zinc-400">AWS • <span class="font-mono text-xs">Dez/2025</span></p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Contact Section (#contato) -->
+    <section id="contato" class="mx-auto max-w-6xl px-4 pb-20 pt-12 sm:px-6 lg:px-8">
+      <div class="reveal rounded-3xl border border-zinc-200 bg-white p-8 text-center sm:p-14 dark:border-[#27272a] dark:bg-[#121217]">
+        <p class="font-mono text-xs font-semibold uppercase tracking-wider text-violet-600 dark:text-violet-400">Contato</p>
+        <h2 class="mt-3 text-3xl font-bold tracking-tight text-zinc-900 sm:text-4xl dark:text-white">
+          Vamos construir algo relevante juntos?
+        </h2>
+        <p class="mx-auto mt-3 max-w-xl text-base text-zinc-600 dark:text-zinc-400">
+          Aberto a conversas sobre oportunidades em desenvolvimento Full Stack, automação com IA e parcerias em torno do Konbimo.
+        </p>
+
+        <!-- Direct Email Box -->
+        <div class="mx-auto mt-8 flex max-w-md flex-col items-center justify-between gap-3 rounded-2xl border border-zinc-200 bg-zinc-50 p-2 pl-4 sm:flex-row dark:border-[#27272a] dark:bg-[#09090b]">
+          <span id="email-text" class="select-all font-mono text-xs text-zinc-800 sm:text-sm dark:text-zinc-200">
+            lucas.oliveirasilvap@gmail.com
+          </span>
+          <button id="copy-email-btn" type="button" class="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500 sm:w-auto">
+            <svg class="h-3.5 w-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span id="copy-email-label">Copiar e-mail</span>
+          </button>
+        </div>
+
+        <!-- Social & Action Links Row -->
+        <div class="mt-8 flex flex-wrap items-center justify-center gap-3 text-sm">
+          <a href="https://github.com/LzLuscas" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 font-mono text-xs text-zinc-700 transition hover:border-violet-500 hover:text-violet-600 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300 dark:hover:border-violet-500 dark:hover:text-violet-400">
+            GitHub (LzLuscas)
+          </a>
+          <a href="https://konbimo.com" target="_blank" rel="noopener noreferrer" class="rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 font-mono text-xs text-zinc-700 transition hover:border-violet-500 hover:text-violet-600 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300 dark:hover:border-violet-500 dark:hover:text-violet-400">
+            Konbimo.com
+          </a>
+          <a
+            href="https://www.linkedin.com/in/lucas-de-oliveira-b95415219/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 font-mono text-xs text-zinc-700 transition duration-200 hover:-translate-y-0.5 hover:border-violet-500 hover:text-violet-600 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300 dark:hover:border-violet-500 dark:hover:text-violet-400"
+          >
+            <svg class="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-violet-600 dark:text-zinc-500 dark:group-hover:text-violet-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19 3a2 2 0 012 2v14a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h14m-.5 15.5v-5.3a3.26 3.26 0 00-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 011.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 001.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 00-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+            </svg>
+            <span>LinkedIn</span>
+          </a>
+          <a
+            href="https://www.instagram.com/konbimo/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 font-mono text-xs text-zinc-700 transition duration-200 hover:-translate-y-0.5 hover:border-violet-500 hover:text-violet-600 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300 dark:hover:border-violet-500 dark:hover:text-violet-400"
+          >
+            <svg class="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-violet-600 dark:text-zinc-500 dark:group-hover:text-violet-400" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>Instagram @konbimo</span>
+          </a>
+          <a
+            href="https://www.tiktok.com/@konbimo.oficial"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="group inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-zinc-50 px-3.5 py-2 font-mono text-xs text-zinc-700 transition duration-200 hover:-translate-y-0.5 hover:border-violet-500 hover:text-violet-600 dark:border-[#27272a] dark:bg-[#09090b] dark:text-zinc-300 dark:hover:border-violet-500 dark:hover:text-violet-400"
+          >
+            <svg class="h-3.5 w-3.5 text-zinc-400 transition-colors group-hover:text-violet-600 dark:text-zinc-500 dark:group-hover:text-violet-400" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64c.298 0 .594.046.88.136V9.4a6.33 6.33 0 00-1-.08A6.34 6.34 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1.04-.1z" />
+            </svg>
+            <span>TikTok @konbimo.oficial</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-zinc-200 bg-white dark:border-[#27272a] dark:bg-[#09090b]">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-2 px-4 py-6 text-center sm:flex-row sm:px-6 lg:px-8">
+      <p class="text-xs text-zinc-500 dark:text-zinc-400">
+        &copy; 2026 Lucas de Oliveira da Silva • Rio de Janeiro, RJ
+      </p>
+    </div>
+  </footer>
+
+  <!-- Case Study Technical Modal -->
+  <div id="case-modal" class="fixed inset-0 z-[60] hidden items-center justify-center bg-black/70 p-4 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="w-full max-w-2xl rounded-2xl border border-zinc-200 bg-white shadow-2xl dark:border-[#27272a] dark:bg-[#121217]">
+      <div class="flex items-center justify-between border-b border-zinc-200 px-6 py-4 dark:border-[#27272a]">
+        <div>
+          <p class="font-mono text-[11px] text-violet-600 dark:text-violet-400">RESUMO TÉCNICO</p>
+          <h3 id="modal-title" class="text-lg font-bold text-zinc-900 dark:text-white">Evolução: BookNook &rarr; Konbimo</h3>
+        </div>
+        <button id="close-case-modal" type="button" aria-label="Fechar modal" class="rounded-lg p-1.5 text-zinc-500 transition hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-800 dark:hover:text-white">
+          <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="max-h-[70vh] space-y-5 overflow-y-auto px-6 py-5 text-sm leading-relaxed text-zinc-600 dark:text-zinc-300">
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-white">1. Origem &amp; Pivot (HUB Startup RJ — FAPERJ)</h4>
+          <p class="mt-1">
+            O projeto nasceu como <strong>BookNook</strong>, uma estante virtual compartilhada para livros digitais, avançando pelas Fases 1 e 2 do programa HUB Startup RJ. A partir das validações com usuários e da oportunidade clara de mercado no nicho otaku brasileiro, o produto pivotou para o <strong>Konbimo</strong> na Fase 3.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-white">2. Decisões de Produto &amp; UX</h4>
+          <p class="mt-1">
+            A principal dor identificada foi a fragmentação das discussões e a exposição involuntária a spoilers. Por isso, a arquitetura de dados foi modelada com <strong>taxonomia dinâmica</strong> (Anime/Mangá/Manhwa), separação por episódio/capítulo, efeito de <strong>blur nativo</strong> para spoilers, sistema de karma/avaliações e login rápido via Google e Discord.
+          </p>
+        </div>
+        <div>
+          <h4 class="font-semibold text-zinc-900 dark:text-white">3. Infraestrutura &amp; Escala</h4>
+          <p class="mt-1">
+            O MVP entrou em produção utilizando <strong>Railway + Supabase</strong> (set/2026) para priorizar velocidade de entrega e validação real. Com a evolução da plataforma, foi iniciada a migração para serviços gerenciados da <strong>AWS</strong> (S3 para mídia, Lambda para processamento serverless, SQS para filas assíncronas e Rekognition para moderação automatizada de conteúdo).
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-end border-t border-zinc-200 px-6 py-4 dark:border-[#27272a]">
+        <button id="close-case-modal-footer" type="button" class="rounded-lg bg-violet-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-violet-500">
+          Fechar
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Gallery Lightbox Modal -->
+  <div id="gallery-lightbox" class="fixed inset-0 z-[65] hidden items-center justify-center bg-black/85 p-3 sm:p-6 backdrop-blur-md" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption">
+    <div class="relative flex w-full max-w-6xl flex-col overflow-hidden rounded-2xl border border-zinc-800 bg-[#0d0d10] shadow-2xl">
+      <div class="flex items-center justify-between gap-4 border-b border-zinc-800 px-4 py-3 sm:px-6">
+        <div class="flex min-w-0 items-center gap-3">
+          <span id="lightbox-counter" class="shrink-0 rounded-md border border-violet-500/30 bg-violet-500/15 px-2 py-0.5 font-mono text-[11px] font-medium text-violet-300">
+            01 / 03
+          </span>
+          <p id="lightbox-caption" class="truncate font-mono text-xs text-zinc-200 sm:text-sm"></p>
+        </div>
+        <div class="flex shrink-0 items-center gap-1.5">
+          <button id="lightbox-prev" type="button" aria-label="Imagem anterior" class="rounded-lg border border-zinc-800 bg-zinc-900/80 p-1.5 text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
+            </svg>
+          </button>
+          <button id="lightbox-next" type="button" aria-label="Próxima imagem" class="rounded-lg border border-zinc-800 bg-zinc-900/80 p-1.5 text-zinc-300 transition hover:border-zinc-600 hover:text-white">
+            <svg class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
+            </svg>
+          </button>
+          <button id="lightbox-close" type="button" aria-label="Fechar visualização" class="ml-1 rounded-lg p-1.5 text-zinc-400 transition hover:bg-zinc-800 hover:text-white">
+            <svg class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="flex max-h-[82vh] items-center justify-center bg-[#09090b] p-2 sm:p-4">
+        <img
+          id="lightbox-image"
+          src=""
+          alt=""
+          class="max-h-[78vh] w-auto max-w-full rounded-lg object-contain"
+        />
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="pointer-events-none fixed bottom-5 right-5 z-[70] flex translate-y-4 items-center gap-2 rounded-xl border border-emerald-500/30 bg-zinc-900 px-4 py-2.5 text-xs font-medium text-white opacity-0 shadow-lg transition-all duration-300 dark:bg-[#18181f]">
+    <span class="h-2 w-2 rounded-full bg-emerald-400"></span>
+    <span id="toast-message">Copiado!</span>
+  </div>
+
+  <!-- Interactive JavaScript -->
+  <script>
+    (function () {
+      // 1. Dark / Light Theme Toggle
+      const htmlEl = document.documentElement;
+      const themeToggle = document.getElementById('theme-toggle');
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme === 'light') {
+        htmlEl.classList.remove('dark');
+      } else {
+        htmlEl.classList.add('dark');
+      }
+      themeToggle.addEventListener('click', () => {
+        htmlEl.classList.toggle('dark');
+        localStorage.setItem('theme', htmlEl.classList.contains('dark') ? 'dark' : 'light');
+      });
+
+      // 2. Mobile Hamburger Menu
+      const mobileBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const openIcon = document.getElementById('menu-open-icon');
+      const closeIcon = document.getElementById('menu-close-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-nav-link');
+
+      function setMobileMenu(open) {
+        mobileMenu.classList.toggle('hidden', !open);
+        openIcon.classList.toggle('hidden', open);
+        closeIcon.classList.toggle('hidden', !open);
+        mobileBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileBtn.addEventListener('click', () => {
+        const isOpen = !mobileMenu.classList.contains('hidden');
+        setMobileMenu(!isOpen);
+      });
+
+      mobileLinks.forEach((link) => {
+        link.addEventListener('click', () => setMobileMenu(false));
+      });
+
+      // 3. Anti-Spoiler Interactive Demo
+      const spoilerBtn = document.getElementById('toggle-spoiler-btn');
+      const overlayRevealBtn = document.getElementById('overlay-reveal-btn');
+      const spoilerOverlay = document.getElementById('spoiler-overlay');
+      const spoilerTargets = document.querySelectorAll('.spoiler-target');
+      const spoilerLabel = document.getElementById('spoiler-btn-label');
+      const spoilerStatus = document.getElementById('spoiler-status');
+      let isRevealed = false;
+
+      function setSpoilerRevealed(revealed) {
+        isRevealed = revealed;
+        spoilerTargets.forEach((el) => el.classList.toggle('revealed', isRevealed));
+        spoilerOverlay.classList.toggle('opacity-0', isRevealed);
+        spoilerOverlay.classList.toggle('pointer-events-none', isRevealed);
+        spoilerLabel.textContent = isRevealed ? 'Ocultar Spoiler' : 'Revelar Spoiler';
+        spoilerStatus.textContent = isRevealed ? 'Revelado' : 'Oculto';
+        spoilerStatus.className = isRevealed
+          ? 'rounded-full border border-emerald-500/30 bg-emerald-500/10 px-2 py-0.5 font-mono text-[10px] text-emerald-300'
+          : 'rounded-full border border-amber-500/30 bg-amber-500/10 px-2 py-0.5 font-mono text-[10px] text-amber-300';
+      }
+
+      spoilerBtn.addEventListener('click', () => setSpoilerRevealed(!isRevealed));
+      overlayRevealBtn.addEventListener('click', () => setSpoilerRevealed(true));
+
+      // 4. Tech Stack Filterable Grid (No fake percentage bars)
+      const stackItems = [
+        { name: 'Python', cat: 'backend', label: 'Backend & APIs' },
+        { name: 'FastAPI', cat: 'backend', label: 'Backend & APIs' },
+        { name: 'Java', cat: 'backend', label: 'Backend & APIs' },
+        { name: 'Spring Boot', cat: 'backend', label: 'Backend & APIs' },
+        { name: 'Node.js', cat: 'backend', label: 'Backend & APIs' },
+        { name: 'PHP', cat: 'backend', label: 'Backend & APIs' },
+        { name: 'React', cat: 'frontend', label: 'Frontend' },
+        { name: 'Next.js', cat: 'frontend', label: 'Frontend' },
+        { name: 'JavaScript', cat: 'frontend', label: 'Frontend' },
+        { name: 'TypeScript', cat: 'frontend', label: 'Frontend' },
+        { name: 'HTML5', cat: 'frontend', label: 'Frontend' },
+        { name: 'CSS3', cat: 'frontend', label: 'Frontend' },
+        { name: 'Bootstrap', cat: 'frontend', label: 'Frontend' },
+        { name: 'PostgreSQL', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'MySQL', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'SQLite', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'Supabase', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'Docker', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'AWS (S3, Lambda, SQS, Rekognition)', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'Railway', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'Git & GitHub', cat: 'cloud', label: 'Cloud & Dados' },
+        { name: 'OCR', cat: 'ia', label: 'IA & Automação' },
+        { name: 'Integração com LLMs', cat: 'ia', label: 'IA & Automação' },
+        { name: 'Automação de Documentos (LGPD)', cat: 'ia', label: 'IA & Automação' },
+      ];
+
+      const stackGrid = document.getElementById('stack-grid');
+      const filterBtns = document.querySelectorAll('.stack-filter-btn');
+
+      function renderStack(filter) {
+        const filtered = filter === 'all' ? stackItems : stackItems.filter((item) => item.cat === filter);
+        stackGrid.innerHTML = filtered
+          .map(
+            (item) => `
+            <div class="rounded-xl border border-zinc-200 bg-white p-4 transition hover:border-violet-400/70 dark:border-[#27272a] dark:bg-[#121217] dark:hover:border-violet-500/50">
+              <p class="text-sm font-semibold text-zinc-900 dark:text-zinc-100">${item.name}</p>
+              <p class="mt-1 font-mono text-[10px] text-zinc-500 dark:text-zinc-400">${item.label}</p>
+            </div>`
+          )
+          .join('');
+      }
+
+      renderStack('all');
+
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => {
+            b.className = 'stack-filter-btn rounded-full border border-zinc-200 bg-white px-3.5 py-1.5 text-xs font-medium text-zinc-600 transition hover:border-zinc-300 dark:border-[#27272a] dark:bg-[#121217] dark:text-zinc-300 dark:hover:border-zinc-600';
+          });
+          btn.className = 'stack-filter-btn rounded-full bg-violet-600 px-3.5 py-1.5 text-xs font-semibold text-white transition';
+          renderStack(filter);
+        });
+      });
+
+      // 5. Case Study Modal
+      const modal = document.getElementById('case-modal');
+      const openModalBtn = document.getElementById('open-case-modal');
+      const closeModalBtn = document.getElementById('close-case-modal');
+      const closeModalFooter = document.getElementById('close-case-modal-footer');
+
+      function toggleModal(show) {
+        modal.classList.toggle('hidden', !show);
+        modal.classList.toggle('flex', show);
+        document.body.style.overflow = show ? 'hidden' : '';
+      }
+
+      openModalBtn.addEventListener('click', () => toggleModal(true));
+      closeModalBtn.addEventListener('click', () => toggleModal(false));
+      closeModalFooter.addEventListener('click', () => toggleModal(false));
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) toggleModal(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && !modal.classList.contains('hidden')) toggleModal(false);
+      });
+
+      // 5b. Gallery Lightbox
+      const lightbox = document.getElementById('gallery-lightbox');
+      const lightboxImg = document.getElementById('lightbox-image');
+      const lightboxCaption = document.getElementById('lightbox-caption');
+      const lightboxCounter = document.getElementById('lightbox-counter');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPrev = document.getElementById('lightbox-prev');
+      const lightboxNext = document.getElementById('lightbox-next');
+      const galleryTriggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+
+      const galleryItems = galleryTriggers.map((trigger) => {
+        const img = trigger.querySelector('img');
+        const figcaption = trigger.closest('figure')?.querySelector('figcaption');
+        return {
+          src: img ? img.getAttribute('src') : '',
+          alt: img ? img.getAttribute('alt') : '',
+          caption: figcaption ? figcaption.textContent.trim() : '',
+        };
+      });
+
+      let currentGalleryIndex = 0;
+
+      function renderLightbox(index) {
+        if (!galleryItems.length) return;
+        currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+        const item = galleryItems[currentGalleryIndex];
+        lightboxImg.src = item.src;
+        lightboxImg.alt = item.alt;
+        lightboxCaption.textContent = item.caption;
+        lightboxCounter.textContent = `${String(currentGalleryIndex + 1).padStart(2, '0')} / ${String(galleryItems.length).padStart(2, '0')}`;
+      }
+
+      function toggleLightbox(show, index = currentGalleryIndex) {
+        if (show) renderLightbox(index);
+        lightbox.classList.toggle('hidden', !show);
+        lightbox.classList.toggle('flex', show);
+        document.body.style.overflow = show ? 'hidden' : '';
+      }
+
+      galleryTriggers.forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const idx = Number(trigger.getAttribute('data-gallery-index')) || 0;
+          toggleLightbox(true, idx);
+        });
+      });
+
+      lightboxClose.addEventListener('click', () => toggleLightbox(false));
+      lightboxPrev.addEventListener('click', () => renderLightbox(currentGalleryIndex - 1));
+      lightboxNext.addEventListener('click', () => renderLightbox(currentGalleryIndex + 1));
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) toggleLightbox(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (lightbox.classList.contains('hidden')) return;
+        if (e.key === 'Escape') toggleLightbox(false);
+        if (e.key === 'ArrowLeft') renderLightbox(currentGalleryIndex - 1);
+        if (e.key === 'ArrowRight') renderLightbox(currentGalleryIndex + 1);
+      });
+
+      // 6. Copy Email with Toast Feedback (iframe-safe execCommand fallback)
+      const copyBtn = document.getElementById('copy-email-btn');
+      const copyLabel = document.getElementById('copy-email-label');
+      const emailAddress = 'lucas.oliveirasilvap@gmail.com';
+      const toast = document.getElementById('toast');
+      const toastMessage = document.getElementById('toast-message');
+      let toastTimeout;
+
+      function showToast(msg) {
+        toastMessage.textContent = msg;
+        toast.classList.remove('opacity-0', 'translate-y-4');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add('opacity-0', 'translate-y-4');
+        }, 2500);
+      }
+
+      copyBtn.addEventListener('click', () => {
+        const tempInput = document.createElement('textarea');
+        tempInput.value = emailAddress;
+        tempInput.setAttribute('readonly', '');
+        tempInput.style.position = 'absolute';
+        tempInput.style.left = '-9999px';
+        document.body.appendChild(tempInput);
+        tempInput.select();
+        try {
+          document.execCommand('copy');
+          copyLabel.textContent = 'Copiado!';
+          showToast('E-mail copiado para a área de transferência!');
+          setTimeout(() => {
+            copyLabel.textContent = 'Copiar e-mail';
+          }, 2200);
+        } catch (err) {
+          showToast('Não foi possível copiar automaticamente.');
+        } finally {
+          document.body.removeChild(tempInput);
+        }
+      });
+
+      // 7. Scroll Reveal Animations
+      const revealElements = document.querySelectorAll('.reveal');
+      if ('IntersectionObserver' in window) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('visible');
+                observer.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        revealElements.forEach((el) => observer.observe(el));
+      } else {
+        revealElements.forEach((el) => el.classList.add('visible'));
+      }
+    })();
+  </script>
+</body>
+</html>
