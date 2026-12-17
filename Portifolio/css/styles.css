@@ -1,7 +1,4 @@
-/* ==========================================================================
-   Base & Typography
-   ========================================================================== */
-
+/* Base e tipografia */
 html {
   font-family: 'Inter', system-ui, sans-serif;
 }
@@ -11,10 +8,7 @@ body {
   transition: background-color 0.25s ease, color 0.25s ease;
 }
 
-/* ==========================================================================
-   Editorial Background Grid
-   ========================================================================== */
-
+/* Grid sutil de fundo */
 .bg-grid {
   background-image:
     linear-gradient(to right, rgba(161, 161, 170, 0.05) 1px, transparent 1px),
@@ -28,16 +22,11 @@ body {
     linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
-/* ==========================================================================
-   Scroll Reveal Animations
-   ========================================================================== */
-
+/* Animação de entrada no scroll */
 .reveal {
   opacity: 0;
   transform: translateY(18px);
-  transition:
-    opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1),
-    transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal.visible {
@@ -45,16 +34,11 @@ body {
   transform: translateY(0);
 }
 
-/* ==========================================================================
-   Anti-Spoiler Blur Transition
-   ========================================================================== */
-
+/* Blur do modo anti-spoiler */
 .spoiler-blur {
   filter: blur(7px);
   user-select: none;
-  transition:
-    filter 0.35s cubic-bezier(0.4, 0, 0.2, 1),
-    opacity 0.35s ease;
+  transition: filter 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.35s ease;
 }
 
 .spoiler-blur.revealed {
@@ -62,10 +46,7 @@ body {
   user-select: text;
 }
 
-/* ==========================================================================
-   Custom Scrollbar
-   ========================================================================== */
-
+/* Scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
 }

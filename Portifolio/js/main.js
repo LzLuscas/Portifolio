@@ -7,7 +7,7 @@ import { initGalleryLightbox } from './modules/gallery.js';
 import { initEmailClipboard } from './modules/clipboard.js';
 import { initScrollReveal } from './modules/reveal.js';
 
-function bootstrap() {
+function init() {
   initThemeToggle();
   initMobileNavigation();
   initSpoilerDemo();
@@ -19,7 +19,7 @@ function bootstrap() {
 }
 
 if (document.readyState === 'loading') {
-  document.addEventListener('DOMContentLoaded', bootstrap);
+  document.addEventListener('DOMContentLoaded', init);
 } else {
-  bootstrap();
+  init();
 }

@@ -1,32 +1,32 @@
 # Portfólio — Lucas Oliveira
 
-Site estático do portfólio pessoal organizado por tecnologia, com servidor local e **Live Reload** (sem dependências externas).
+Site estático do portfólio pessoal com servidor local e **Live Reload** (sem dependências externas).
 
-## Estrutura do Projeto
+## Estrutura de pastas
 
 ```text
 Portifolio/
-├── index.html                  # Estrutura semântica HTML5
+├── index.html
 ├── css/
-│   └── styles.css              # Estilos customizados, grid, animações e scrollbar
+│   └── styles.css
 ├── js/
-│   ├── tailwind-config.js      # Configuração de tema e fontes do Tailwind CDN
-│   ├── main.js                 # Ponto de entrada (ES Modules)
+│   ├── tailwind-config.js
+│   ├── main.js
 │   ├── data/
-│   │   └── stack.js            # Catálogo de tecnologias exibidas na seção Stack
+│   │   └── stack.js
 │   └── modules/
-│       ├── clipboard.js        # Cópia de e-mail e toast de feedback
-│       ├── gallery.js          # Lightbox da galeria de telas
-│       ├── modal.js            # Modal de resumo técnico do case Konbimo
-│       ├── navigation.js       # Menu mobile (hambúrguer)
-│       ├── reveal.js           # Animações de revelação no scroll
-│       ├── spoiler-demo.js     # Demo interativa de proteção anti-spoiler
-│       ├── stack.js            # Renderização e filtros da Stack técnica
-│       └── theme.js            # Alternância e persistência do tema claro/escuro
+│       ├── clipboard.js
+│       ├── gallery.js
+│       ├── modal.js
+│       ├── navigation.js
+│       ├── reveal.js
+│       ├── spoiler-demo.js
+│       ├── stack.js
+│       └── theme.js
 ├── assets/
-│   ├── docs/                   # Documentos (currículo)
-│   └── images/                 # Imagens de perfil, demos e galeria
-├── server.js                   # Servidor HTTP local com Live Reload
+│   ├── docs/
+│   └── images/
+├── server.js
 └── package.json
 ```
 
@@ -44,6 +44,6 @@ Depois, abra no navegador:
 http://localhost:3000
 ```
 
-Qualquer alteração salva em `index.html`, `css/`, `js/` ou `assets/` recarrega a página automaticamente no navegador.
+Qualquer alteração salva em `index.html`, `css/`, `js/` ou `assets/` recarrega a página automaticamente.
 
 > Alternativa sem `npm`: `node server.js` (ou `python -m http.server 3000`).

@@ -1,6 +1,3 @@
-/**
- * Initializes the Dark / Light theme toggle and persists user preference.
- */
 export function initThemeToggle() {
   const htmlEl = document.documentElement;
   const themeToggle = document.getElementById('theme-toggle');

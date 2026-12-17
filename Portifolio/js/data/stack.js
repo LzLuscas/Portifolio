@@ -1,7 +1,5 @@
-/**
- * Catalog of technologies and tools displayed in the filterable Stack section.
- */
-export const STACK_ITEMS = [
+// Lista de tecnologias exibidas na seção de Stack
+export const stackItems = [
   { name: 'Python', cat: 'backend', label: 'Backend & APIs' },
   { name: 'FastAPI', cat: 'backend', label: 'Backend & APIs' },
   { name: 'Java', cat: 'backend', label: 'Backend & APIs' },

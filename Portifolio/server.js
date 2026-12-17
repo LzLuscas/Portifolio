@@ -55,7 +55,7 @@ function watchDirectory(dirPath) {
     fs.watch(dirPath, { recursive: true }, () => scheduleReload());
     return;
   } catch {
-    // Fallback for platforms without recursive fs.watch support
+    // Fallback caso o sistema não suporte watch recursivo
   }
 
   try {

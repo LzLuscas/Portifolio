@@ -1,15 +1,11 @@
-/**
- * Copies text to the clipboard using Clipboard API with an iframe-safe execCommand fallback.
- * @param {string} text
- * @returns {Promise<boolean>}
- */
-async function copyTextToClipboard(text) {
+// Usa Clipboard API quando disponível e cai para execCommand em contextos restritos (ex: iframe)
+async function copyText(text) {
   if (navigator.clipboard && window.isSecureContext) {
     try {
       await navigator.clipboard.writeText(text);
       return true;
     } catch {
-      // Fall through to execCommand fallback
+      // segue para o fallback abaixo
     }
   }
 
@@ -30,9 +26,6 @@ async function copyTextToClipboard(text) {
   }
 }
 
-/**
- * Initializes the email copy button and toast feedback notification.
- */
 export function initEmailClipboard() {
   const copyBtn = document.getElementById('copy-email-btn');
   const copyLabel = document.getElementById('copy-email-label');
@@ -45,8 +38,8 @@ export function initEmailClipboard() {
   const emailAddress = emailTextEl?.textContent?.trim() || 'lucas.oliveirasilvap@gmail.com';
   let toastTimeout;
 
-  function showToast(message) {
-    toastMessage.textContent = message;
+  function showToast(msg) {
+    toastMessage.textContent = msg;
     toast.classList.remove('opacity-0', 'translate-y-4');
     clearTimeout(toastTimeout);
     toastTimeout = setTimeout(() => {
@@ -55,8 +48,8 @@ export function initEmailClipboard() {
   }
 
   copyBtn.addEventListener('click', async () => {
-    const copied = await copyTextToClipboard(emailAddress);
-    if (copied) {
+    const ok = await copyText(emailAddress);
+    if (ok) {
       copyLabel.textContent = 'Copiado!';
       showToast('E-mail copiado para a área de transferência!');
       setTimeout(() => {

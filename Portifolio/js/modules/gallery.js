@@ -1,6 +1,3 @@
-/**
- * Initializes the screenshot gallery lightbox modal with keyboard navigation.
- */
 export function initGalleryLightbox() {
   const lightbox = document.getElementById('gallery-lightbox');
   const lightboxImg = document.getElementById('lightbox-image');
@@ -34,21 +31,21 @@ export function initGalleryLightbox() {
     };
   });
 
-  let currentGalleryIndex = 0;
+  let currentIndex = 0;
 
   function renderLightbox(index) {
     if (!galleryItems.length) return;
-    currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
-    const item = galleryItems[currentGalleryIndex];
+    currentIndex = (index + galleryItems.length) % galleryItems.length;
+    const item = galleryItems[currentIndex];
     lightboxImg.src = item.src;
     lightboxImg.alt = item.alt;
     lightboxCaption.textContent = item.caption;
-    lightboxCounter.textContent = `${String(currentGalleryIndex + 1).padStart(2, '0')} / ${String(
+    lightboxCounter.textContent = `${String(currentIndex + 1).padStart(2, '0')} / ${String(
       galleryItems.length
     ).padStart(2, '0')}`;
   }
 
-  function toggleLightbox(show, index = currentGalleryIndex) {
+  function toggleLightbox(show, index = currentIndex) {
     if (show) renderLightbox(index);
     lightbox.classList.toggle('hidden', !show);
     lightbox.classList.toggle('flex', show);
@@ -63,17 +60,17 @@ export function initGalleryLightbox() {
   });
 
   lightboxClose.addEventListener('click', () => toggleLightbox(false));
-  lightboxPrev.addEventListener('click', () => renderLightbox(currentGalleryIndex - 1));
-  lightboxNext.addEventListener('click', () => renderLightbox(currentGalleryIndex + 1));
+  lightboxPrev.addEventListener('click', () => renderLightbox(currentIndex - 1));
+  lightboxNext.addEventListener('click', () => renderLightbox(currentIndex + 1));
 
-  lightbox.addEventListener('click', (event) => {
-    if (event.target === lightbox) toggleLightbox(false);
+  lightbox.addEventListener('click', (e) => {
+    if (e.target === lightbox) toggleLightbox(false);
   });
 
-  document.addEventListener('keydown', (event) => {
+  document.addEventListener('keydown', (e) => {
     if (lightbox.classList.contains('hidden')) return;
-    if (event.key === 'Escape') toggleLightbox(false);
-    if (event.key === 'ArrowLeft') renderLightbox(currentGalleryIndex - 1);
-    if (event.key === 'ArrowRight') renderLightbox(currentGalleryIndex + 1);
+    if (e.key === 'Escape') toggleLightbox(false);
+    if (e.key === 'ArrowLeft') renderLightbox(currentIndex - 1);
+    if (e.key === 'ArrowRight') renderLightbox(currentIndex + 1);
   });
 }

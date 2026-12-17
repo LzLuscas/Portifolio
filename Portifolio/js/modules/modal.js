@@ -1,6 +1,3 @@
-/**
- * Initializes the Konbimo technical summary modal.
- */
 export function initCaseModal() {
   const modal = document.getElementById('case-modal');
   const openModalBtn = document.getElementById('open-case-modal');
@@ -19,12 +16,12 @@ export function initCaseModal() {
   closeModalBtn.addEventListener('click', () => toggleModal(false));
   closeModalFooter.addEventListener('click', () => toggleModal(false));
 
-  modal.addEventListener('click', (event) => {
-    if (event.target === modal) toggleModal(false);
+  modal.addEventListener('click', (e) => {
+    if (e.target === modal) toggleModal(false);
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !modal.classList.contains('hidden')) {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
       toggleModal(false);
     }
   });

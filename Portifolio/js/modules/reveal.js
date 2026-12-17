@@ -1,6 +1,3 @@
-/**
- * Initializes scroll-triggered reveal animations using IntersectionObserver.
- */
 export function initScrollReveal() {
   const revealElements = document.querySelectorAll('.reveal');
   if (!revealElements.length) return;

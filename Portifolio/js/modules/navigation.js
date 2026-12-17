@@ -1,6 +1,3 @@
-/**
- * Initializes the mobile hamburger navigation drawer.
- */
 export function initMobileNavigation() {
   const mobileBtn = document.getElementById('mobile-menu-btn');
   const mobileMenu = document.getElementById('mobile-menu');
@@ -26,8 +23,8 @@ export function initMobileNavigation() {
     link.addEventListener('click', () => setMobileMenu(false));
   });
 
-  document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !mobileMenu.classList.contains('hidden')) {
       setMobileMenu(false);
     }
   });

@@ -1,9 +1,5 @@
-/**
- * Tailwind CSS Play CDN runtime configuration.
- * Loaded synchronously right after the Tailwind CDN script in index.html.
- */
-window.tailwind = window.tailwind || {};
-window.tailwind.config = {
+// Configuração de tema, fontes e paleta usada pelo Tailwind CDN
+tailwind.config = {
   darkMode: 'class',
   theme: {
     extend: {
