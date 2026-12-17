@@ -3,13 +3,14 @@ const fs = require('fs');
 const path = require('path');
 
 const ROOT_DIR = __dirname;
-const ENTRY_FILE = 'portf_lio_lucas_oliveira.html';
+const ENTRY_FILE = 'index.html';
 const BASE_PORT = Number(process.env.PORT) || 3000;
 
 const MIME_TYPES = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
   '.js': 'application/javascript; charset=utf-8',
+  '.mjs': 'application/javascript; charset=utf-8',
   '.json': 'application/json; charset=utf-8',
   '.jpg': 'image/jpeg',
   '.jpeg': 'image/jpeg',
@@ -49,22 +50,51 @@ function scheduleReload() {
   reloadTimer = setTimeout(broadcastReload, 120);
 }
 
+function watchDirectory(dirPath) {
+  try {
+    fs.watch(dirPath, { recursive: true }, () => scheduleReload());
+    return;
+  } catch {
+    // Fallback for platforms without recursive fs.watch support
+  }
+
+  try {
+    fs.watch(dirPath, { recursive: false }, () => scheduleReload());
+    for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
+      if (entry.isDirectory()) {
+        watchDirectory(path.join(dirPath, entry.name));
+      }
+    }
+  } catch (err) {
+    console.warn(`Aviso: não foi possível observar ${dirPath}: ${err.message}`);
+  }
+}
+
 function setupWatchers() {
-  const targets = [path.join(ROOT_DIR, ENTRY_FILE), path.join(ROOT_DIR, 'assets')];
-  for (const target of targets) {
-    if (!fs.existsSync(target)) continue;
+  const entryTarget = path.join(ROOT_DIR, ENTRY_FILE);
+  if (fs.existsSync(entryTarget)) {
     try {
-      fs.watch(target, { recursive: false }, () => scheduleReload());
+      fs.watch(entryTarget, { recursive: false }, () => scheduleReload());
     } catch (err) {
-      console.warn(`Aviso: não foi possível observar ${target}: ${err.message}`);
+      console.warn(`Aviso: não foi possível observar ${entryTarget}: ${err.message}`);
+    }
+  }
+
+  const watchedDirs = ['css', 'js', 'assets'];
+  for (const dirName of watchedDirs) {
+    const dirTarget = path.join(ROOT_DIR, dirName);
+    if (fs.existsSync(dirTarget)) {
+      watchDirectory(dirTarget);
     }
   }
 }
 
 function resolveSafePath(urlPathname) {
-  const cleanPath = urlPathname === '/' || urlPathname === '/index.html'
-    ? `/${ENTRY_FILE}`
-    : urlPathname;
+  const isEntryAlias =
+    urlPathname === '/' ||
+    urlPathname === '/index.html' ||
+    urlPathname === '/portf_lio_lucas_oliveira.html';
+  const cleanPath = isEntryAlias ? `/${ENTRY_FILE}` : urlPathname;
 
   let decoded;
   try {
@@ -153,7 +183,7 @@ function startListening(port, retriesLeft = 10) {
     console.log('  Portfólio rodando localmente com Live Reload:');
     console.log(`  > http://localhost:${port}`);
     console.log('');
-    console.log('  Qualquer alteração no HTML ou na pasta assets atualiza a página automaticamente.');
+    console.log('  Qualquer alteração em index.html, css/, js/ ou assets/ atualiza a página automaticamente.');
     console.log('  Pressione Ctrl+C para encerrar.');
     console.log('');
   });
