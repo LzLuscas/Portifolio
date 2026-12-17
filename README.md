@@ -5,7 +5,7 @@ Meu portfólio pessoal como Desenvolvedor Full Stack e Fundador do **Konbimo**, 
 ## O que você encontra no portfólio
 
 - **Início (`#inicio`)**: minha apresentação, disponibilidade atual, acesso direto ao meu GitHub, ao Konbimo e download do meu currículo (`assets/docs/Curriculo_Lucas_Oliveira.docx`), além de um card de perfil com três marcos da minha trajetória (HUB Startup RJ/FAPERJ, pipeline LGPD e minha experiência na FAB).
-- **Case Principal — Konbimo (`#konbimo`)**: estudo de caso completo da plataforma social e de rastreamento para fãs de anime, mangá e manhwa que fundei e desenvolvo:
+- **Case Principal - Konbimo (`#konbimo`)**: estudo de caso completo da plataforma social e de rastreamento para fãs de anime, mangá e manhwa que fundei e desenvolvo:
   - Visão de **problema, solução e da minha atuação** como fundador, coordenador e desenvolvedor full stack;
   - **Demo interativa anti-spoiler**, onde dá para testar na prática o desbloqueio de texto e imagem com efeito blur;
   - Detalhes da **arquitetura** que utilizo (React 19, TypeScript, Vite, TanStack Query, FastAPI, Python 3.12, SQLModel, Alembic, Docker, Railway + Supabase e migração para AWS com S3, Lambda, SQS e Rekognition);
