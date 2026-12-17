@@ -52,19 +52,3 @@ Portifolio/
 ├── server.js
 └── package.json
 ```
-
-## Como rodar localmente
-
-Como o JavaScript utiliza ES Modules (`type="module"`), o projeto precisa ser servido via HTTP (e não aberto diretamente por `file://`).
-
-Com **Node.js** instalado, entre na pasta `Portifolio` e rode:
-
-```bash
-npm run dev
-```
-
-Depois, acesse no navegador:
-
-```text
-http://localhost:3000
-```
