@@ -1,4 +1,4 @@
-# Portfólio — Lucas Oliveira
+# Portfólio - Lucas Oliveira
 
 Portfólio pessoal de **Lucas de Oliveira da Silva**, Desenvolvedor Full Stack e Fundador do **Konbimo**, desenvolvido em HTML5, Tailwind CSS e JavaScript modular (ES Modules), sem necessidade de bundler ou dependências externas.
 
